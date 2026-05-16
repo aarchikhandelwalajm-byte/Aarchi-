@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khaosa Beawar – Pure Taste of Bikaner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #F4A11D;
+    --deep-red: #C0272D;
+    --forest: #7B4F2E;
+    --cream: #FDF6E3;
+    --warm-white: #FFFDF7;
+    --gold: #D4A017;
+    --brown: #5C3317;
+    --light-green: #FFF3E0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--warm-white);
+    color: #2d1a00;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--saffron);
+    letter-spacing: 1px;
+  }
+  .nav-logo span { color: #fff; font-size: 0.8rem; display: block; font-family: 'Nunito', sans-serif; letter-spacing: 2px; font-weight: 600; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: #ffffffcc; text-decoration: none; font-weight: 700;
+    font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--saffron); }
+  .nav-wa {
+    background: #25D366; color: #fff; border: none;
+    padding: 10px 22px; border-radius: 50px; font-weight: 800;
+    font-size: 0.85rem; cursor: pointer; letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .nav-wa:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #7B4F2E 0%, #a0683d 40%, #5c3317 100%);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding-top: 64px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-blob {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,161,29,0.15) 0%, transparent 70%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 80px 60px;
+    max-width: 600px;
+    animation: heroIn 0.9s cubic-bezier(.22,.68,0,1.2) both;
+  }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(244,161,29,0.15); border: 1px solid var(--saffron);
+    border-radius: 50px; padding: 6px 18px; color: var(--saffron);
+    font-size: 0.8rem; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 900; line-height: 1.1;
+    color: #fff; margin-bottom: 8px;
+  }
+  .hero h1 .highlight { color: var(--saffron); display: block; }
+  .hero-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem; color: rgba(255,255,255,0.75);
+    margin-bottom: 24px;
+  }
+  .hero-desc {
+    font-size: 1.05rem; color: rgba(255,255,255,0.7);
+    line-height: 1.7; margin-bottom: 40px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--saffron); color: #fff; border: none;
+    padding: 16px 36px; border-radius: 50px; font-weight: 800;
+    font-size: 1rem; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 30px rgba(244,161,29,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(244,161,29,0.5); }
+  .btn-outline {
+    background: transparent; color: #fff;
+    border: 2px solid rgba(255,255,255,0.4);
+    padding: 14px 32px; border-radius: 50px; font-weight: 700;
+    font-size: 1rem; cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+  .hero-right {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 50%;
+    display: flex; align-items: center; justify-content: center;
+    animation: floatIn 1s 0.3s cubic-bezier(.22,.68,0,1.2) both;
+  }
+  @keyframes floatIn { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+
+  .hero-img-wrap {
+    position: relative; width: 420px; height: 420px;
+  }
+  .hero-circle {
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(244,161,29,0.25), rgba(244,161,29,0.05));
+    border: 2px solid rgba(244,161,29,0.2);
+    display: flex; align-items: center; justify-content: center;
+    animation: spin-slow 20s linear infinite;
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .hero-emoji { font-size: 9rem; animation: float 3s ease-in-out infinite; display: block; }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-18px) rotate(5deg); } }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--saffron);
+    padding: 18px 40px;
+    display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+  }
+  .trust-item { display: flex; align-items: center; gap: 10px; }
+  .trust-item span.icon { font-size: 1.5rem; }
+  .trust-item .label { font-weight: 800; font-size: 0.9rem; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* SECTION COMMONS */
+  section { padding: 90px 40px; }
+  .section-tag {
+    display: inline-block;
+    background: rgba(244,161,29,0.12); color: var(--deep-red);
+    border-radius: 50px; padding: 6px 20px;
+    font-size: 0.8rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+    color: var(--forest); margin-bottom: 16px; line-height: 1.2;
+  }
+  .section-desc { font-size: 1.05rem; color: #555; max-width: 600px; line-height: 1.7; }
+  .center { text-align: center; }
+  .center .section-desc { margin: 0 auto; }
+
+  /* ─── CATEGORIES ─── */
+  .categories { background: var(--cream); }
+  .cat-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 28px; margin-top: 56px; max-width: 800px; margin-left: auto; margin-right: auto;
+  }
+  .cat-card {
+    background: #fff; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer; position: relative;
+  }
+  .cat-card:hover { transform: translateY(-8px); box-shadow: 0 16px 50px rgba(0,0,0,0.14); }
+  .cat-header {
+    padding: 40px 30px 24px;
+    display: flex; flex-direction: column; align-items: center;
+    position: relative;
+  }
+  .cat-card:nth-child(1) .cat-header { background: linear-gradient(135deg, #fff5e0, #ffe8b0); }
+  .cat-card:nth-child(2) .cat-header { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+  .cat-card:nth-child(3) .cat-header { background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+  .cat-emoji { font-size: 4rem; margin-bottom: 12px; display: block; }
+  .cat-name {
+    font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900;
+    color: var(--forest); margin-bottom: 4px;
+  }
+  .cat-body { padding: 20px 30px 28px; }
+  .cat-desc { font-size: 0.9rem; color: #666; line-height: 1.6; margin-bottom: 20px; }
+  .cat-items { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tag {
+    background: var(--cream); border: 1px solid #e0d5c0;
+    border-radius: 50px; padding: 4px 14px; font-size: 0.78rem;
+    font-weight: 700; color: var(--brown);
+  }
+  .cat-wa {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 12px; border-radius: 12px;
+    background: #25D366; color: #fff; font-weight: 800;
+    font-size: 0.9rem; text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cat-wa:hover { background: #128C7E; transform: scale(1.02); }
+
+  /* ─── PRODUCTS ─── */
+  .products { background: #fff; }
+  .prod-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px; margin-top: 56px; max-width: 1200px; margin-left: auto; margin-right: auto;
+  }
+  .prod-card {
+    background: var(--warm-white); border-radius: 20px;
+    overflow: hidden; border: 1.5px solid #f0e8d0;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .prod-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+  .prod-img {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative;
+  }
+  .prod-card:nth-child(odd) .prod-img { background: linear-gradient(135deg, #fff8e7, #ffe9b0); }
+  .prod-card:nth-child(even) .prod-img { background: linear-gradient(135deg, #fff3e0, #fce8c8); }
+  .prod-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--deep-red); color: #fff;
+    padding: 4px 10px; border-radius: 50px; font-size: 0.72rem; font-weight: 800;
+  }
+  .prod-info { padding: 18px 20px; }
+  .prod-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: #2d1a00; margin-bottom: 6px; }
+  .prod-desc { font-size: 0.82rem; color: #777; line-height: 1.5; margin-bottom: 14px; }
+  .prod-footer { display: flex; align-items: center; justify-content: space-between; }
+  .prod-price { font-size: 1.1rem; font-weight: 800; color: var(--forest); }
+  .prod-order {
+    background: var(--saffron); color: #fff; border: none;
+    padding: 8px 18px; border-radius: 50px; font-weight: 800;
+    font-size: 0.8rem; cursor: pointer; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .prod-order:hover { background: var(--deep-red); }
+
+  /* ─── WHY US ─── */
+  .why { background: #7B4F2E; padding: 90px 40px; }
+  .why .section-title { color: #fff; }
+  .why .section-tag { background: rgba(244,161,29,0.2); color: var(--saffron); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 28px; margin-top: 56px; max-width: 1100px; margin-left: auto; margin-right: auto;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 36px 28px; text-align: center;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .why-card:hover { background: rgba(255,255,255,0.13); transform: translateY(-6px); }
+  .why-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+  .why-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--saffron); margin-bottom: 10px; }
+  .why-desc { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+  /* ─── TAGLINE STRIP ─── */
+  .tagline-strip {
+    background: var(--deep-red); padding: 50px 40px; text-align: center;
+  }
+  .tagline-strip p {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    color: #fff; line-height: 1.4;
+  }
+  .tagline-strip p span { color: var(--saffron); }
+
+  /* ─── HOW TO ORDER ─── */
+  .how { background: var(--cream); }
+  .steps {
+    display: flex; gap: 24px; margin-top: 56px;
+    max-width: 1000px; margin-left: auto; margin-right: auto;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .step {
+    flex: 1; min-width: 200px; text-align: center;
+    position: relative; padding: 0 20px;
+  }
+  .step:not(:last-child)::after {
+    content: '→'; position: absolute; right: -10px; top: 28px;
+    font-size: 1.8rem; color: var(--saffron); font-weight: 900;
+  }
+  .step-num {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--saffron); color: #fff;
+    font-size: 1.4rem; font-weight: 900; display: flex; align-items: center;
+    justify-content: center; margin: 0 auto 16px;
+    box-shadow: 0 6px 24px rgba(244,161,29,0.4);
+  }
+  .step-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--forest); margin-bottom: 8px; }
+  .step-desc { font-size: 0.85rem; color: #666; line-height: 1.5; }
+
+  /* ─── CONTACT ─── */
+  .contact { background: #fff; padding: 90px 40px; }
+  .contact-inner {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--forest); margin-bottom: 24px; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+  .c-icon { font-size: 1.8rem; }
+  .c-label { font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: var(--saffron); margin-bottom: 4px; }
+  .c-val { font-size: 1rem; color: #333; line-height: 1.5; }
+  .contact-wa-big {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #25D366; color: #fff; text-decoration: none;
+    padding: 18px 40px; border-radius: 50px; font-weight: 900;
+    font-size: 1.15rem; box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+    transition: transform 0.2s, box-shadow 0.2s; margin-top: 12px;
+  }
+  .contact-wa-big:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(37,211,102,0.45); }
+  .contact-map-box {
+    background: linear-gradient(135deg, #7B4F2E, #a0683d);
+    border-radius: 24px; padding: 40px 36px; color: #fff; text-align: center;
+  }
+  .map-emoji { font-size: 4rem; margin-bottom: 16px; display: block; }
+  .contact-map-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 10px; }
+  .contact-map-box p { font-size: 0.9rem; opacity: 0.8; line-height: 1.6; margin-bottom: 24px; }
+  .map-btn {
+    background: var(--saffron); color: #fff; padding: 12px 28px; border-radius: 50px;
+    text-decoration: none; font-weight: 800; font-size: 0.9rem;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s;
+  }
+  .map-btn:hover { background: var(--gold); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #3d2010; padding: 40px; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900;
+    color: var(--saffron); margin-bottom: 8px;
+  }
+  .footer-tag { color: rgba(255,255,255,0.5); font-size: 0.85rem; margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin-bottom: 24px; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--saffron); }
+  .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
+
+  /* ─── FLOAT WA BUTTON ─── */
+  .float-wa {
+    position: fixed; bottom: 30px; right: 30px; z-index: 999;
+    background: #25D366; color: #fff;
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+    animation: pulse-wa 2s infinite;
+  }
+  @keyframes pulse-wa {
+    0%,100% { box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 8px 50px rgba(37,211,102,0.8), 0 0 0 10px rgba(37,211,102,0.1); }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero-right { display: none; }
+    .hero-content { padding: 60px 24px; }
+    .cat-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    section { padding: 60px 24px; }
+    .trust-bar { gap: 24px; padding: 18px 24px; }
+    .step:not(:last-child)::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/918890590524?text=Hello!%20I%20want%20to%20order%20from%20Khaosa%20Beawar%20🙏" target="_blank" class="float-wa" title="Order on WhatsApp">💬</a>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    Khaosa Beawar
+    <span>Pure Taste of Bikaner</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#categories">Products</a></li>
+    <li><a href="#how">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/918890590524?text=Hello!%20I%20want%20to%20order%20from%20Khaosa%20Beawar%20🙏" target="_blank" class="nav-wa">
+    <span>🟢</span> Order on WhatsApp
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">✦ Now in Beawar ✦</div>
+    <h1>
+      Bikaner Ka
+      <span class="highlight">Asli Swad</span>
+    </h1>
+    <p class="hero-sub">Khaosa Khilaosa – Since Generations</p>
+    <p class="hero-desc">
+      Authentic Bikaneri Namkeen & mouth-watering Cookies — 
+      now delivered right to your doorstep in Beawar. 100% pure taste, zero compromise.
+    </p>
+    <div class="hero-btns">
+      <a href="#categories" class="btn-primary">🛒 Shop Now</a>
+      <a href="#how" class="btn-outline">How to Order</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <div class="hero-circle">
+        <span class="hero-emoji">🍿</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="icon">🌿</span><span class="label">Premium Ingredients</span></div>
+  <div class="trust-item"><span class="icon">✅</span><span class="label">Pure & Hygienic</span></div>
+  <div class="trust-item"><span class="icon">❤️</span><span class="label">Made With Care</span></div>
+  <div class="trust-item"><span class="icon">🌱</span><span class="label">Cholesterol Free</span></div>
+  <div class="trust-item"><span class="icon">🏅</span><span class="label">ISO Certified</span></div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories" class="categories">
+  <div class="center reveal">
+    <div class="section-tag">Our Collection</div>
+    <h2 class="section-title">What We Offer</h2>
+    <p class="section-desc">Hand-picked authentic Bikaneri products brought fresh from the source. Order via WhatsApp and get it delivered in Beawar.</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card reveal">
+      <div class="cat-header">
+        <span class="cat-emoji">🥨</span>
+        <div class="cat-name">Namkeen</div>
+      </div>
+      <div class="cat-body">
+        <p class="cat-desc">Crispy, flavourful Bikaneri Namkeen — a tradition passed down through generations. Now available fresh in Beawar.</p>
+        <div class="cat-items">
+          <span class="tag">Balti Namkeen</span>
+          <span class="tag">Bikaneri Bhujia</span>
+          <span class="tag">Mixture</span>
+          <span class="tag">Moong Dal</span>
+        </div>
+        <a href="https://wa.me/918890590524?text=Hello!%20I%20want%20to%20order%20Namkeen%20from%20Khaosa%20Beawar%20🥨" target="_blank" class="cat-wa">
+          💬 Order Namkeen on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-header">
+        <span class="cat-emoji">🍪</span>
+        <div class="cat-name">Cookies</div>
+      </div>
+      <div class="cat-body">
+        <p class="cat-desc">Freshly baked cookies in a variety of flavours — from classic Glucose to special Elaichi Pista. Perfect with chai!</p>
+        <div class="cat-items">
+          <span class="tag">Glucose Coconut</span>
+          <span class="tag">Elaichi Pista</span>
+          <span class="tag">Singhara (Upwas)</span>
+          <span class="tag">Sugar Free</span>
+          <span class="tag">Dry Fruits</span>
+        </div>
+        <a href="https://wa.me/918890590524?text=Hello!%20I%20want%20to%20order%20Cookies%20from%20Khaosa%20Beawar%20🍪" target="_blank" class="cat-wa">
+          💬 Order Cookies on WhatsApp
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRODUCTS SHOWCASE -->
+<section id="products" class="products">
+  <div class="center reveal">
+    <div class="section-tag">Popular Items</div>
+    <h2 class="section-title">Bestsellers</h2>
+    <p class="section-desc">Our most loved products — try them once and they'll become your favourites too!</p>
+  </div>
+  <div class="prod-grid">
+    <div class="prod-card reveal">
+      <div class="prod-img">🥡
+        <span class="prod-badge">⭐ Bestseller</span>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Balti Namkeen</div>
+        <div class="prod-desc">Crispy & delicious Bikaneri Balti Namkeen — the classic snack in bulk-friendly packaging.</div>
+        <div class="prod-footer">
+          <span class="prod-price">Ask for Price</span>
+          <a href="https://wa.me/918890590524?text=I%20want%20to%20order%20Balti%20Namkeen%20from%20Khaosa%20Beawar!" target="_blank" class="prod-order">Order →</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card reveal">
+      <div class="prod-img">🍪
+        <span class="prod-badge">🌿 Sugar Free</span>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Sugar Free Dry Fruits Cookies</div>
+        <div class="prod-desc">Healthy & guilt-free cookies loaded with dry fruits. Perfect for diabetics & health-conscious snackers.</div>
+        <div class="prod-footer">
+          <span class="prod-price">Ask for Price</span>
+          <a href="https://wa.me/918890590524?text=I%20want%20to%20order%20Sugar%20Free%20Dry%20Fruits%20Cookies%20from%20Khaosa%20Beawar!" target="_blank" class="prod-order">Order →</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card reveal">
+      <div class="prod-img">🥥</div>
+      <div class="prod-info">
+        <div class="prod-name">Glucose Coconut Cookies</div>
+        <div class="prod-desc">A timeless classic — soft, coconutty, and absolutely delicious with a cup of chai.</div>
+        <div class="prod-footer">
+          <span class="prod-price">Ask for Price</span>
+          <a href="https://wa.me/918890590524?text=I%20want%20to%20order%20Glucose%20Coconut%20Cookies%20from%20Khaosa%20Beawar!" target="_blank" class="prod-order">Order →</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card reveal">
+      <div class="prod-img">🫙
+        <span class="prod-badge">🔥 New</span>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Elaichi Pista Cookies</div>
+        <div class="prod-desc">Premium dry fruits cookies with the warm aroma of cardamom and the richness of pistachios.</div>
+        <div class="prod-footer">
+          <span class="prod-price">Ask for Price</span>
+          <a href="https://wa.me/918890590524?text=I%20want%20to%20order%20Elaichi%20Pista%20Cookies%20from%20Khaosa%20Beawar!" target="_blank" class="prod-order">Order →</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card reveal">
+      <div class="prod-img">🍡
+        <span class="prod-badge">🙏 Upwas</span>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Singhara Upwas Cookies</div>
+        <div class="prod-desc">Special fasting cookies made from water chestnut flour. Ideal for Navratri and fasting days.</div>
+        <div class="prod-footer">
+          <span class="prod-price">Ask for Price</span>
+          <a href="https://wa.me/918890590524?text=I%20want%20to%20order%20Singhara%20Upwas%20Cookies%20from%20Khaosa%20Beawar!" target="_blank" class="prod-order">Order →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="center reveal">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">The Khaosa Promise</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">🌿</span>
+      <div class="why-title">Premium Ingredients</div>
+      <p class="why-desc">Only the finest quality raw materials sourced and used in every product we offer.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🏭</span>
+      <div class="why-title">Pure & Hygienic</div>
+      <p class="why-desc">Manufactured in ISO certified, hygienic facilities by Khandelwal Foods, Bikaner.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">❤️</span>
+      <div class="why-title">Made With Love</div>
+      <p class="why-desc">Recipes perfected over generations — every bite carries the warmth of Bikaner.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🌱</span>
+      <div class="why-title">Cholesterol Free</div>
+      <p class="why-desc">Healthy snacking without compromising on taste. Good for the whole family.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🚀</span>
+      <div class="why-title">Fast Delivery</div>
+      <p class="why-desc">Quick local delivery across Beawar. Order on WhatsApp and get it soon!</p>
+    </div>
+  </div>
+</section>
+
+<!-- TAGLINE -->
+<div class="tagline-strip">
+  <p>🌟 <span>Bikaner ki parampara,</span> ab Beawar ke ghar-ghar tak 🌟</p>
+</div>
+
+<!-- HOW TO ORDER -->
+<section class="how" id="how">
+  <div class="center reveal">
+    <div class="section-tag">Simple Steps</div>
+    <h2 class="section-title">How to Order</h2>
+    <p class="section-desc">Ordering your favourite Bikaneri snacks is as easy as sending a message!</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-title">Browse Products</div>
+      <p class="step-desc">Check out our range of Namkeen, Cookies & Sweets above.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-title">Click Order Button</div>
+      <p class="step-desc">Hit any "Order on WhatsApp" button on the product you like.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-title">Send Message</div>
+      <p class="step-desc">Tell us what you want and how much. We'll confirm the price.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <div class="step-title">Get Delivered!</div>
+      <p class="step-desc">We deliver fresh to your doorstep in Beawar. Enjoy!</p>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:48px;" class="reveal">
+    <a href="https://wa.me/918890590524?text=Hello!%20I%20want%20to%20place%20an%20order%20from%20Khaosa%20Beawar%20🛒" target="_blank" class="btn-primary" style="font-size:1.1rem;padding:18px 44px;">
+      💬 Start Ordering on WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <h2>Visit Us or Call</h2>
+      <div class="contact-detail">
+        <span class="c-icon">📞</span>
+        <div>
+          <div class="c-label">Phone / WhatsApp</div>
+          <div class="c-val" style="font-size:1.3rem;font-weight:900;color:var(--forest);">8890590524</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="c-icon">📍</span>
+        <div>
+          <div class="c-label">Address</div>
+          <div class="c-val">House No. 10, Pitra Krapa,<br>Rukmani Nagar, Delwara Road,<br><strong>Beawar, Rajasthan</strong></div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="c-icon">⏰</span>
+        <div>
+          <div class="c-label">Available</div>
+          <div class="c-val">Monday – Sunday<br>9:00 AM – 8:00 PM</div>
+        </div>
+      </div>
+      <a href="https://wa.me/918890590524?text=Hello!%20I%20want%20to%20order%20from%20Khaosa%20Beawar!" target="_blank" class="contact-wa-big">
+        💬 Chat on WhatsApp
+      </a>
+    </div>
+    <div class="contact-map-box reveal">
+      <span class="map-emoji">🗺️</span>
+      <h3>Find Us in Beawar</h3>
+      <p>House No. 10, Pitra Krapa, Rukmani Nagar, Delwara Road, Beawar, Rajasthan</p>
+      <a href="https://maps.google.com/?q=Delwara+Road+Beawar+Rajasthan" target="_blank" class="map-btn">
+        📍 Open in Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Khaosa Beawar</div>
+  <p class="footer-tag">A Quality Product from Bikaner — Now in Beawar</p>
+  <div class="footer-links">
+    <a href="#categories">Products</a>
+    <a href="#how">How to Order</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/918890590524" target="_blank">WhatsApp</a>
+  </div>
+  <p class="footer-copy">© 2025 Khaosa Beawar. All rights reserved. | Tradition of Bikaner, Since Generations.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
